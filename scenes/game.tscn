@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3 uid="uid://cgj0jgrvc62bn"]
+
+[ext_resource type="PackedScene" uid="uid://cbwxw3ojwj3iq" path="res://scenes/player_test.tscn" id="1_uwrxv"]
+
+[sub_resource type="Curve" id="Curve_uwrxv"]
+_data = [Vector2(0.0110497, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.494243), -1.18342, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_uwrxv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uwrxv"]
+
+[node name="Game" type="Node2D"]
+
+[node name="PlayerTest" parent="." instance=ExtResource("1_uwrxv")]
+dash_curve = SubResource("Curve_uwrxv")
+
+[node name="Camera2D" type="Camera2D" parent="PlayerTest"]
+zoom = Vector2(4, 4)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(0, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(-1, 23)
+shape = SubResource("WorldBoundaryShape2D_uwrxv")
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(79, 14)
+scale = Vector2(1, 4.84)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Wall"]
+shape = SubResource("RectangleShape2D_uwrxv")
+
+[node name="ColorRect" type="ColorRect" parent="Wall"]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
